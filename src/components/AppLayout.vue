@@ -11,13 +11,21 @@
 
     <!-- 移动端底部导航栏 -->
     <nav v-if="isMobile" class="bottom-nav">
-      <router-link to="/kami" class="nav-item" :class="{ active: $route.path.startsWith('/kami') }">
+      <router-link
+        to="/kami/workbench"
+        class="nav-item"
+        :class="{ active: $route.path === '/kami/workbench' }"
+      >
         <el-icon size="24"><Goods /></el-icon>
         <span>售卡</span>
       </router-link>
-      <router-link to="/game" class="nav-item" :class="{ active: $route.path.startsWith('/game') }">
-        <el-icon size="24"><Grid /></el-icon>
-        <span>副本</span>
+      <router-link
+        to="/kami/profit"
+        class="nav-item"
+        :class="{ active: $route.path === '/kami/profit' }"
+      >
+        <el-icon size="24"><Money /></el-icon>
+        <span>利润分析</span>
       </router-link>
       <router-link
         to="/kami/manage"
@@ -25,7 +33,7 @@
         :class="{ active: $route.path === '/kami/manage' }"
       >
         <el-icon size="24"><Box /></el-icon>
-        <span>管理</span>
+        <span>数据管理</span>
       </router-link>
     </nav>
 
