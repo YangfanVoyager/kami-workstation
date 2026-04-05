@@ -143,6 +143,10 @@
       </el-table-column>
       <el-table-column prop="account" label="账号" min-width="150" show-overflow-tooltip />
       <el-table-column prop="password" label="密码" width="120" show-overflow-tooltip />
+      <el-table-column prop="region" label="大区" width="100" align="center" />
+      <el-table-column prop="server" label="服务器" width="100" align="center" />
+      <el-table-column prop="role_number" label="角色编号" width="80" align="center" />
+      <el-table-column prop="super_password" label="超级密码" width="120" show-overflow-tooltip />
       <el-table-column prop="group_no" label="分组" width="70" align="center" />
       <el-table-column prop="unlock_date" label="解封时间" width="100" align="center">
         <template #default="{ row }">
