@@ -595,7 +595,7 @@ const maxSkuRevenue = computed(() => {
 /* PC端适配 */
 @media (min-width: 992px) {
   .dashboard {
-    max-width: 800px;
+    max-width: none;
     padding: 24px;
   }
 
@@ -605,6 +605,24 @@ const maxSkuRevenue = computed(() => {
 
   .metric-value {
     font-size: 24px;
+  }
+
+  .overview-grid {
+    gap: 24px;
+  }
+
+  .compare-chart {
+    height: 180px;
+  }
+
+  .compare-bars {
+    height: 120px;
+  }
+
+  .sku-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 }
 </style>

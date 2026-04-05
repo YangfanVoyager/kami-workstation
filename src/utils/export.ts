@@ -30,8 +30,30 @@ export function exportToCSV(records: KamiRecord[]) {
   document.body.removeChild(link)
 }
 
-export function copyToClipboard(text: string): Promise<void> {
-  return navigator.clipboard.writeText(text)
+export async function copyToClipboard(text: string): Promise<void> {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return
+    } catch (e) {
+      // Ignore clipboard error, try fallback
+    }
+  }
+
+  const textarea = document.createElement('textarea')
+  textarea.value = text
+  textarea.style.position = 'fixed'
+  textarea.style.left = '-9999px'
+  textarea.style.top = '-9999px'
+  document.body.appendChild(textarea)
+  textarea.focus()
+  textarea.select()
+
+  try {
+    document.execCommand('copy')
+  } finally {
+    document.body.removeChild(textarea)
+  }
 }
 
 export function extractCodes(text: string): string[] {
@@ -44,26 +66,29 @@ export function extractCodes(text: string): string[] {
 // YK2K... 双开卡 = 1张, YK4K... 四开卡 = 2张, YK6K... 六开卡 = 3张
 export function calculateMultiCardCount(code: string): number {
   if (code.length < 3) return 1
-  
+
   const thirdChar = code.charAt(2) // 第3位（索引2）
   const multiNum = parseInt(thirdChar, 10)
-  
+
   // 如果是有效的偶数（2,4,6,8），计算实际张数
   if (!isNaN(multiNum) && multiNum >= 2 && multiNum % 2 === 0) {
     return multiNum / 2
   }
-  
+
   return 1 // 默认1张
 }
 
 // 批量计算多开卡总销量
-export function calculateTotalCount(codes: string[]): { total: number; details: { code: string; count: number }[] } {
+export function calculateTotalCount(codes: string[]): {
+  total: number
+  details: { code: string; count: number }[]
+} {
   const details = codes.map((code) => ({
     code,
     count: calculateMultiCardCount(code),
   }))
-  
+
   const total = details.reduce((sum, item) => sum + item.count, 0)
-  
+
   return { total, details }
 }

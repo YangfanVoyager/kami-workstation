@@ -487,13 +487,23 @@ function formatTime(time: string | null) {
 /* PC端适配 */
 @media (min-width: 992px) {
   .data-manage {
-    max-width: 800px;
     padding: 24px;
+    max-width: none;
   }
 
   .data-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .filter-bar {
+    flex-wrap: nowrap;
+  }
+
+  .stats-bar {
+    justify-content: flex-start;
+    gap: 48px;
   }
 }
 </style>

@@ -12,7 +12,10 @@
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/",
+    "deploy": "node scripts/deploy-sftp.js",
+    "deploy:sftp": "node scripts/deploy-sftp.js",
+    "deploy:webhook": "node scripts/deploy-webhook.js"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
@@ -38,6 +41,7 @@
     "npm-run-all2": "^8.0.4",
     "oxlint": "~1.57.0",
     "prettier": "3.8.1",
+    "ssh2": "^1.17.0",
     "typescript": "~6.0.0",
     "vite": "^8.0.3",
     "vite-plugin-vue-devtools": "^8.1.1",

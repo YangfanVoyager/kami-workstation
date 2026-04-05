@@ -1,7 +1,14 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import type { KamiRecord, SalesMetrics, DirectSaleRecord } from '@/types/kami'
-import { fetchAllKami, importKamiBatch, sellKamiBatch, deleteKami, addDirectSale, restoreKamiToStock } from '@/config/supabase'
+import {
+  fetchAllKami,
+  importKamiBatch,
+  sellKamiBatch,
+  deleteKami,
+  addDirectSale,
+  restoreKamiToStock,
+} from '@/config/api'
 
 export const useKamiStore = defineStore('kami', () => {
   // State
@@ -39,7 +46,7 @@ export const useKamiStore = defineStore('kami', () => {
     soldKami.value.forEach((r) => {
       if (!r.type) return
       if (!data[r.type]) data[r.type] = 0
-      data[r.type] += Number(r.price || 0)
+      data[r.type] = (data[r.type] ?? 0) + Number(r.price || 0)
     })
     return data
   })

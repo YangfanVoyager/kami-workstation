@@ -439,7 +439,7 @@ async function submitDirectSale() {
 /* PC端适配 */
 @media (min-width: 992px) {
   .workbench {
-    max-width: 800px;
+    max-width: none;
     padding: 24px;
   }
 
@@ -453,6 +453,10 @@ async function submitDirectSale() {
 
   .stock-value {
     font-size: 56px;
+  }
+
+  .price-list {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 </style>
