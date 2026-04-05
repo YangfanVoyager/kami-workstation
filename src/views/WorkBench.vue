@@ -353,13 +353,15 @@ async function submitDirectSale() {
 
 .extract-btn {
   height: 64px;
-  width: 100%;
+  width: 100% !important;
+  min-width: unset !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 0;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .btn-number {
